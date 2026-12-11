@@ -17,5 +17,7 @@ create_pet_table(conn)             # ...and handed to each function that needs i
 add_pet(conn, "Rex", 4)
 add_pet(conn, "Mia", 2)
 print(get_all_pets(conn))
+from tiny_app.pets import count_pets
+print("Total pets in database:", count_pets(conn))
 
 conn.close()
