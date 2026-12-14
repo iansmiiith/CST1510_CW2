@@ -30,7 +30,10 @@ if filtered.empty:
 else:
     st.line_chart(filtered.set_index("day")["sales"])
     st.dataframe(filtered, hide_index=True)
-
+if not filtered.empty:
+    st.subheader("Total Sales by City")
+    city_sales = filtered.groupby("city")["sales"].sum() 
+    st.bar_chart(city_sales)
 
 # --- TRY IT ------------------------------------------------------------------
 # 1. Add a st.bar_chart of the total sales per city (use groupby).

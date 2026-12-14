@@ -35,16 +35,11 @@ require_login()
 st.title("Protected Dashboard")
 st.write("If you can see this, session_state.logged_in is True.")
 
-
-# --- 3. In a real multi-page app, every page file starts with this same
-# check - each page is its own script, so each one needs its own gate.
-# Streamlit's own newer st.login()/st.user (OIDC-based) can do this for you
-# against a real identity provider - worth knowing exists, even though this
-# module builds the check by hand to actually understand it.
-
-
-# --- TRY IT ------------------------------------------------------------------
-# 1. Run this, click "Log in (demo)", and confirm the dashboard appears.
-# 2. Click "Log out (demo)" and confirm st.stop() hides it again.
-# 3. Explain, in one sentence, what st.stop() actually does to the rest of
-#    the script.
+def require_login():
+    if not
+    st.session_state.get("logged_in", False)
+    st.warning("Please log in to see this page.")
+    st.stop()
+    require.login()
+st.title("Protected Dashboard")
+st.write("You can only see this if you are logged in.")

@@ -55,11 +55,3 @@ MISTAKES = {
 for mistake, fix in MISTAKES.items():
     print(f"{mistake:<45} -> {fix}")
 
-
-# --- TRY IT ------------------------------------------------------------------
-# 1. Write a requirements.txt for your own project, listing every library
-#    you actually import.
-# 2. Write a .streamlit/secrets.toml locally (not committed) for one secret
-#    your project needs.
-# 3. Explain, in one sentence, why secrets go in the cloud dashboard, not
-#    in a file inside the repository, once you deploy.

@@ -73,30 +73,18 @@ st.dataframe(df)
 # --- 6. Same idea, three fields ---------------------------------------------
 # Sidebar filters, columns and cache already ran above - three domains reusing them.
 
-st.sidebar.selectbox("Dataset category", ["survey", "logs"])                     # AI / Data Science
-tab_overview, tab_by_group = st.tabs(["Overview", "By group"])
-tab_overview.write("Dataset-level summary here.")
 
-sev_tab_high, sev_tab_low = st.tabs(["High severity", "Low severity"])           # Cyber Security
-sev_tab_high.write("Incidents needing attention now.")
 
-@st.cache_data
-def refresh_feed():
-    return pd.DataFrame({"ip": ["10.0.0.5"], "severity": ["high"]})
-
-st.dataframe(refresh_feed())
-
-env_col1, env_col2 = st.columns(2)                                                # IT
+env_col1, env_col2 = st.columns(2)                                                
 env_col1.metric("CPU %", 42)
 env_col2.metric("Disk %", 87)
 
-
-# --- TRY IT ------------------------------------------------------------------
-# 1. Put two st.metric() calls side by side using st.columns(2).
-# 2. Add a second cached function and confirm it is only slow on its first
-#    call, not every rerun.
-# 3. Explain, in one sentence, what happens to the cache if slow_load(5) is
-#    called again with a different number, like slow_load(10).
-# 4. Delete the key= from one of the two "Click me" buttons and run this
-#    file again - read the error Streamlit shows on the page, then put it
-#    back.
+st.button("Click me", key="click_right")
+@st.cache_data
+def slow_load(n):
+    time.sleep(1)
+    return pd.DataFrame({"x": range(n)})
+st.subheader("Cached Data")
+df_cached = slow_load(5)
+st.write("This data loaded instantly after the first run.")
+st.dataframe(df_cached)
