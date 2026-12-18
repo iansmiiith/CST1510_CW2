@@ -5,6 +5,9 @@ DB_PATH = Path(__file__).parent.parent / "DATA" / "app.db"
 
 
 def connect_database(path=DB_PATH):
-    """Open the database file (it is created if it does not exist) and return the connection."""
-    path.parent.mkdir(exist_ok=True)
-    return sqlite3.connect(path)
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(path)
+    conn.row_factory = sqlite3.Row
+    return conn
+ 
